@@ -1,0 +1,5 @@
+PASS dry aligned rasters, mask and polygon areas 7811 pixels
+PASS wet aligned rasters, mask and polygon areas 17404 pixels
+PASS Kaidala 500m screening metrics
+PASS KMZ XML, 210 candidate polygons, two image overlays, ZIP CRC
+PASS candidate status labels; no official feeder claimed

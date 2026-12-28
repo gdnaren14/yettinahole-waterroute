@@ -1,0 +1,69 @@
+{
+  "provider": "OpenStreetMap API 0.6 map",
+  "date": "2026-12-27 (client date)",
+  "license": "ODbL; \u00a9 OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "tiles": [
+    {
+      "file": "osm_0.xml",
+      "bbox": {
+        "minlat": "13.2000000",
+        "minlon": "76.4500000",
+        "maxlat": "13.2800000",
+        "maxlon": "76.5200000"
+      },
+      "bytes": 2361422
+    },
+    {
+      "file": "osm_1.xml",
+      "bbox": {
+        "minlat": "13.2000000",
+        "minlon": "76.5200000",
+        "maxlat": "13.2800000",
+        "maxlon": "76.5900000"
+      },
+      "bytes": 1012841
+    },
+    {
+      "file": "osm_2.xml",
+      "bbox": {
+        "minlat": "13.1300000",
+        "minlon": "76.4500000",
+        "maxlat": "13.2000000",
+        "maxlon": "76.5200000"
+      },
+      "bytes": 1515963
+    },
+    {
+      "file": "osm_3.xml",
+      "bbox": {
+        "minlat": "13.1300000",
+        "minlon": "76.5200000",
+        "maxlat": "13.2000000",
+        "maxlon": "76.5900000"
+      },
+      "bytes": 752963
+    },
+    {
+      "file": "osm_4.xml",
+      "bbox": {
+        "minlat": "13.2000000",
+        "minlon": "76.5900000",
+        "maxlat": "13.2800000",
+        "maxlon": "76.6400000"
+      },
+      "bytes": 513366
+    },
+    {
+      "file": "osm_5.xml",
+      "bbox": {
+        "minlat": "13.1300000",
+        "minlon": "76.5900000",
+        "maxlat": "13.2000000",
+        "maxlon": "76.6400000"
+      },
+      "bytes": 379520
+    }
+  ],
+  "note": "Whole intersecting ways can extend beyond requested tile. Relations not processed."
+}

@@ -1,0 +1,18 @@
+{
+  "crs": "EPSG:32643",
+  "bounds": [
+    658160,
+    1458600,
+    671230,
+    1467540
+  ],
+  "pixel_m": 10,
+  "wgs84_query_bbox": [
+    76.46,
+    13.19,
+    76.58,
+    13.27
+  ],
+  "resample": "nearest",
+  "source": "Sentinel-2 L2A Earth Search"
+}

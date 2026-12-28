@@ -1,0 +1,8 @@
+PASS: Selected Sentinel-2 imagery was downloaded; two final dates and aligned bands.
+PASS: Mask and polygon consistency and screening metrics (see tests.txt).
+PASS: Local D8 sink accumulation mass conservation (analysis.txt).
+PASS: QGIS project reopened with 15 valid layers (qgis.txt).
+PASS: KMZ integrity, polygon count and ground overlay references.
+PASS: Python syntax compilation.
+NOT RUN: Google Earth Pro desktop application, Streamlit runtime (dependency absent). Dashboard source provided; satellite preview is a plotted analysis image, not a Streamlit screenshot.
+NOT VERIFIED: Actual upstream gate or feeder alignment, pipeline, flow direction, named lake boundaries, official 91 beneficiary schedule, Nagathihalli chainage, survey levels. No construction recommendation.

@@ -1,0 +1,4 @@
+dry valid% 99.78 candidate water ha 78.11 patches 111
+wet valid% 99.13 candidate water ha 174.04 patches 99
+joint valid 1156966 persistent 6188
+D8 128736 cells; max accumulated pixels 673 mass balance pass

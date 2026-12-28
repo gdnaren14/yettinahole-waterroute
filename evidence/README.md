@@ -1,0 +1,13 @@
+# YET-V1.0G — existing-system satellite reconnaissance
+Historical satellite screening, not an official engineering alignment or new canal design.
+## Open
+* Google Earth Pro: open outputs/YET_V1_0G.kmz. Toggle historical true-colour ground overlays and candidate folders independently.
+* QGIS: open qgis/YET_V1_0G.qgz after extracting the whole archive. It uses relative paths.
+* Streamlit: python -m pip install -r requirements.txt; python -m streamlit run app.py.
+* Recalculate (Linux system Python with python3-gdal, numpy, scipy, matplotlib): python src/analyze.py; python src/preview.py; python src/export_kmz.py. Input imagery is already included. To refetch run src/acquire.py and src/acquire_dem.py with network and GDAL HTTPS support.
+## Evidence
+Sentinel-2 L2A Earth Search STAC, https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a : selected item JSON includes exact source URLs, timestamps, asset metadata; original search and rejected February item retained. Both final items indicate BOA offset already applied; multiply by band scale only. Selected dates 2025-03-31 and 2025-11-01. No claim of hydrologic attribution. Green, NIR and 20m SCL resampled to aligned 10m UTM 43N grid nearest-neighbour. Screening: SCL classes 4/5/6, nonzero samples; NDWI > 0.15 and NIR reflectance < 0.15; 8-connected components >= 5 pixels. Alternate SCL class 6 area separately reported, no field calibration. Patch polygons are NOT identified named lakes. A 500m or 1000m radius is a screening window, not a lake boundary.
+DEM: modified Copernicus DEM GLO-30, public COG tile N13 E076, URL in src/acquire_dem.py. DEM is a surface model, not canal bed survey. D8 strict local descent with no pit fill, no upstream cells outside AOI, max 673 contributing cells, mass conservation checked. Not a catchment delineation or canal flow model.
+OSM vector features inherited from V1.0E/F, original per-feature provenance retained, © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. Named reference points are crowdsourced references not verified inlets. Copernicus Sentinel data 2025; contains modified Copernicus Sentinel data 2025; see https://www.copernicus.eu/en/access-data/copyright-and-licences.
+## Missing official evidence
+Exact upstream Hemavathi gate/offtake; operating release records; intermediate lake and inlet/outlet inventory; open channel vs underground pipe as-built drawings; surveyed water levels and invert profile; official 91 beneficiary lake schedule; official Nagathihalli alignment. None supplied or established by satellite detection. Do not assign feeder direction or construct a Karadi connection on this evidence.
