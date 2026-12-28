@@ -1,0 +1,30 @@
+WR-V1.0B — actual verification
+Python 3.12, Streamlit 1.69.0; CesiumJS 1.147; archived YET-V1.0F/G and WaterRoute V1.0A.
+PASS 13/13 unittest tests: 7 original engine tests, 6 integration tests (scene provenance, invalid scene, frontend payload, KMZ, QGIS archive, all Streamlit pages).
+PASS Python compile; JavaScript syntax check (node --check).
+PASS QGIS full project reopened: 17 valid layers, relative paths.
+PASS QGIS portable archive extracted separately and reopened: 17 valid layers.
+PASS KMZ ZIP/XML structure: 2 Sentinel ground overlays, 1390 geographic placemarks (historical mapped/candidate features; no beneficiary or verified alignment). Google Earth Pro desktop runtime not tested.
+PASS Streamlit local browser: CDN deliberately blocked; automatic 2D fallback, road toggle, force 2D selector, actual screenshot.
+PASS Cesium standalone browser component with exact pinned npm SDK served on same-origin local HTTP; 2D-to-3D tilt, visible Sentinel imagery and canal lines. SDK/CDN URL rewritten for this test only. Public CDN inside Streamlit iframe visual rendering not verified: initial intercepted-CDN test initialized SDK but image was black until local same-origin serving. 2D default is intentional.
+NOT RUN Streamlit Community Cloud actual hosted deployment, GitHub Actions remote run, Google Earth Pro desktop.
+NOT ESTABLISHED official Nagathihalli chainage, Karadi offtake, Kaidala inlet, surveyed hydraulic levels, feeder continuity, pipeline, 91 beneficiary schedule. Source data archived not refreshed. Synthetic route remains local XY only; actual design blocked.
+test_bad_slope (test_engine.Tests.test_bad_slope) ... ok
+test_bad_tail (test_engine.Tests.test_bad_tail) ... ok
+test_barrier (test_engine.Tests.test_barrier) ... ok
+test_manning_inverse (test_engine.Tests.test_manning_inverse) ... ok
+test_path (test_engine.Tests.test_path) ... ok
+test_rates (test_engine.Tests.test_rates) ... ok
+test_real_grid_gate (test_engine.Tests.test_real_grid_gate) ... ok
+test_frontend (test_gis.TestGIS.test_frontend) ... ok
+test_invalid_scene (test_gis.TestGIS.test_invalid_scene) ... ok
+test_kmz (test_gis.TestGIS.test_kmz) ... ok
+test_qgis_archive (test_gis.TestGIS.test_qgis_archive) ... ok
+test_scene_and_provenance (test_gis.TestGIS.test_scene_and_provenance) ... ok
+test_streamlit_pages (test_gis.TestGIS.test_streamlit_pages) ... 2026-12-28 12:31:28.399 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 6.086s
+
+OK
