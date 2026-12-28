@@ -1,0 +1,5 @@
+streamlit==1.69.0
+numpy>=1.25,<3
+pandas>=2,<4
+matplotlib>=3.7,<4
+pillow>=10,<14

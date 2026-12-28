@@ -1,0 +1,8 @@
+{
+  "status": "MISSING_APPROVED_INPUTS_NOT_RUN",
+  "source": {"name":"Karadi or approved offtake (confirm)", "surveyed_xy":null,"water_surface_m":null,"invert_m":null,"vertical_datum":null,"drawing_ref":null,"available_discharge_m3s":null},
+  "destination": {"name":"Kaidala approved inlet (confirm)", "surveyed_xy":null,"water_surface_operating_range_m":null,"inlet_invert_m":null,"vertical_datum":null,"drawing_ref":null,"required_discharge_m3s":null},
+  "raster": {"dem_path":null,"projected_crs":null,"vertical_datum":null,"accuracy_m":null,"source_ref":null},
+  "constraints": {"land_parcels":null,"roads":null,"bridges":null,"existing_pipes":null,"waterways":null,"protected_areas":null,"catchment_area":null},
+  "engineering": {"geotechnical_report":null,"roughness_basis":null,"design_storm":null,"approved_rates":null,"water_allocation":null}
+}
