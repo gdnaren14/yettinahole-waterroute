@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaterRoute | observation globe</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081626;color:#e6f2ff;font:13px system-ui,sans-serif}#shell{height:620px;display:grid;grid-template-columns:210px 1fr;grid-template-rows:46px 1fr 32px;border:1px solid #284259;border-radius:10px;overflow:hidden}header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:#13283c}header strong{font-size:14px;letter-spacing:.025em}#status{color:#a7dae7;font-size:11px;text-align:right}aside{background:#102337;padding:13px;overflow:auto;border-right:1px solid #284259}aside h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#9cb6c9;margin:0 0 12px}label{display:flex;align-items:center;gap:7px;margin:11px 0;font-size:12px;line-height:1.3}input{accent-color:#3cc2d2}i{width:9px;height:9px;flex:none;border-radius:2px}button{color:#dcecf5;background:#1c3a50;border:1px solid #36576c;padding:8px;border-radius:5px;cursor:pointer;font:inherit;width:100%;margin:4px 0}button:hover{background:#294d62}#map{position:relative;overflow:hidden;background:#101b28}#fallback,#globe{position:absolute;inset:0;width:100%;height:100%}#fallback canvas{width:100%;height:100%;display:block}#globe{visibility:hidden}#maptag{position:absolute;left:12px;top:12px;background:#081626dc;border:1px solid #49667a;border-radius:5px;padding:7px 9px;pointer-events:none}#notice{font-size:11px;line-height:1.5;color:#a6bed0;margin-top:13px}footer{grid-column:1/-1;background:#102337;font-size:10px;color:#a8bccd;display:flex;align-items:center;padding:0 12px} @media(max-width:650px){#shell{grid-template-columns:135px 1fr}aside{padding:8px}label{font-size:10px}}
+</style></head>
+<body><div id="shell"><header><strong>TIPTUR · OBSERVATION GLOBE</strong><span id="status" role="status">Loading geographic layers…</span></header><aside><h3>Observation layers</h3><div id="layers"></div><button id="reset">Reset view</button><button id="tilt">Tilt 3D view</button><button id="mode">Switch to 2D</button><div id="notice">Historical imagery. No approved canal, gate, bridge or beneficiary schedule is established by these layers.</div></aside><div id="map"><div id="fallback"><canvas id="canvas"></canvas></div><div id="globe"></div><div id="maptag">Sentinel-2 · <span id="date"></span></div></div><footer>Contains modified Copernicus Sentinel data 2025 · © OpenStreetMap contributors · reference points are not inlets</footer></div>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const P=JSON.parse(document.querySelector('#payload').textContent), B=P.bounds;
+document.querySelector('#date').textContent=P.date;
+const status=document.querySelector('#status'), globe=document.querySelector('#globe'), fallback=document.querySelector('#fallback'), mode=document.querySelector('#mode'), canvas=document.querySelector('#canvas'), ctx=canvas.getContext('2d');
+let viewer=null, ready=false, twoD=true, active={}, image=new Image();
+for(const layer of P.layers){
+ const label=document.createElement('label'), cb=document.createElement('input'), sw=document.createElement('i'), text=document.createElement('span');
+ cb.type='checkbox';cb.checked=layer.on;cb.id='toggle-'+layer.id;sw.style.background=layer.color;text.textContent=layer.label+' ('+layer.data.features.length+')';label.append(cb,sw,text);document.querySelector('#layers').append(label);
+ cb.addEventListener('change',()=>{layer.on=cb.checked;if(active[layer.id])active[layer.id].show=cb.checked;draw();});
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;canvas.width=w*devicePixelRatio;canvas.height=h*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ ctx.fillStyle='#0a1726';ctx.fillRect(0,0,w,h);
+ const ar=(B.east-B.west)*Math.cos((B.north+B.south)*Math.PI/360)/(B.north-B.south), iw=Math.min(w,h*ar), ih=iw/ar, ox=(w-iw)/2,oy=(h-ih)/2;
+ if(image.complete&&image.naturalWidth)ctx.drawImage(image,ox,oy,iw,ih);
+ const x=a=>ox+(a-B.west)/(B.east-B.west)*iw,y=a=>oy+(B.north-a)/(B.north-B.south)*ih;
+ ctx.save();ctx.beginPath();ctx.rect(ox,oy,iw,ih);ctx.clip();
+ function path(line){line.forEach((p,i)=>i?ctx.lineTo(x(p[0]),y(p[1])):ctx.moveTo(x(p[0]),y(p[1])));}
+ for(const l of P.layers.filter(l=>l.on)){
+   ctx.strokeStyle=l.color;ctx.fillStyle=l.color;ctx.lineWidth=l.id==='canals'?2:1;
+   for(const f of l.data.features){const c=f.geometry.coordinates,t=f.geometry.type;ctx.beginPath();
+    if(t==='LineString'){path(c);ctx.stroke();}
+    if(t==='Polygon'){for(const ring of c){path(ring);ctx.closePath()}ctx.globalAlpha=.23;ctx.fill('evenodd');ctx.globalAlpha=1;ctx.stroke();}
+    if(t==='Point'){const px=x(c[0]),py=y(c[1]);ctx.arc(px,py,4,0,2*Math.PI);ctx.fill();if(l.id==='refs'){ctx.font='bold 11px system-ui';ctx.strokeStyle='#091321';ctx.lineWidth=3;ctx.strokeText(f.properties.name,px+7,py-7);ctx.fillText(f.properties.name,px+7,py-7);ctx.strokeStyle=l.color;ctx.lineWidth=1;}}
+   }
+ }
+ ctx.restore();ctx.strokeStyle='#6c8b9c';ctx.strokeRect(ox,oy,iw,ih);
+}
+image.onload=draw;image.src=P.imagery;new ResizeObserver(draw).observe(fallback);
+function setMode(is2D){twoD=is2D||!ready;globe.style.visibility=twoD?'hidden':'visible';fallback.style.visibility=twoD?'visible':'hidden';mode.textContent=twoD?'Switch to 3D':'Switch to 2D';status.textContent=twoD?(ready?'2D image view':'2D fallback · 3D unavailable'):'3D globe · ellipsoid (not surveyed terrain)';if(twoD)draw();}
+mode.onclick=()=>{if(ready)setMode(!twoD);else status.textContent='2D fallback · Cesium/WebGL unavailable or loading';};
+function reset(){if(viewer)viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees((B.west+B.east)/2,(B.south+B.north)/2,22000),orientation:{heading:0,pitch:-Math.PI/2,roll:0}});draw()}
+document.querySelector('#reset').onclick=reset;
+document.querySelector('#tilt').onclick=()=>{if(!ready){status.textContent='2D view · Cesium not ready';return;}setMode(false);const C=Cesium;viewer.camera.lookAt(C.Cartesian3.fromDegrees((B.west+B.east)/2,(B.south+B.north)/2),new C.HeadingPitchRange(0,C.Math.toRadians(-55),20000));viewer.camera.lookAtTransform(C.Matrix4.IDENTITY);};
+async function start(){
+ try{
+  const C=window.Cesium;
+  if(!C)throw Error('Cesium script unavailable');
+  viewer=new C.Viewer('globe',{baseLayer:false,baseLayerPicker:false,geocoder:false,animation:false,timeline:false,homeButton:false,sceneModePicker:true,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:true,terrainProvider:new C.EllipsoidTerrainProvider()});
+  viewer.scene.globe.baseColor=C.Color.fromCssColorString('#172c3b');viewer.scene.skyBox.show=false;viewer.scene.skyAtmosphere.show=false;viewer.scene.fog.enabled=false;
+  const blank=document.createElement('canvas');blank.width=2;blank.height=2;const blankCtx=blank.getContext('2d');blankCtx.fillStyle='#172c3b';blankCtx.fillRect(0,0,2,2);
+  viewer.imageryLayers.addImageryProvider(await C.SingleTileImageryProvider.fromUrl(blank.toDataURL()));
+  const provider=await C.SingleTileImageryProvider.fromUrl(P.imagery,{rectangle:C.Rectangle.fromDegrees(B.west,B.south,B.east,B.north),credit:'Copernicus Sentinel-2 (2025)'});
+  viewer.imageryLayers.addImageryProvider(provider);
+  for(const l of P.layers){
+    const color=C.Color.fromCssColorString(l.color);
+    const ds=await C.GeoJsonDataSource.load(l.data,{clampToGround:true,stroke:color,fill:color.withAlpha(.23),strokeWidth:l.id==='canals'?3:1,markerColor:color,markerSize:24});
+    ds.show=l.on;viewer.dataSources.add(ds);active[l.id]=ds;
+  }
+  reset();
+  // Keep the useful 2D view until Cesium has rendered its globe tiles.
+  const deadline=Date.now()+15000;
+  while(!viewer.scene.globe.tilesLoaded && Date.now()<deadline)await new Promise(r=>setTimeout(r,250));
+  if(!viewer.scene.globe.tilesLoaded)throw Error('Globe tiles did not finish loading');
+  ready=true;setMode(true);window.wrGlobeReady=true;status.textContent='2D image view · 3D ready (switch to 3D)';
+  viewer.scene.renderError.addEventListener(()=>{ready=false;setMode(true)});
+ }catch(e){console.warn('3D fallback:',String(e));ready=false;setMode(true);}
+}
+if(P.offline){setMode(true);status.textContent='2D image view · selected'}else{
+ status.textContent='Loading CesiumJS · 2D view available';
+ const base='https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/';
+ window.CESIUM_BASE_URL=base;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=base+'Widgets/widgets.css';document.head.append(css);
+ const script=document.createElement('script');script.src=base+'Cesium.js';script.onload=start;script.onerror=()=>setMode(true);document.head.append(script);
+ setTimeout(()=>{if(!ready&&status.textContent.startsWith('Loading'))setMode(true)},18000);
+}
+</script></body></html>
